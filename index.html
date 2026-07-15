@@ -268,6 +268,63 @@ input:focus, select:focus {
 .footer-links a { color: #C9D6D0; }
 .footer-bottom { border-top: 1px solid rgba(247, 242, 233, 0.12); margin-top: 48px; padding-top: 24px; color: #7F918B; font-size: 14px; }
 
+/* ---------- announcement modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 35, 29, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+.modal-card {
+  background: #F7F2E9;
+  border-radius: 24px;
+  max-width: 460px;
+  width: 100%;
+  padding: 40px 36px 36px;
+  position: relative;
+  box-shadow: 0 40px 80px -20px rgba(6, 35, 29, 0.5);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.3s ease;
+}
+.modal-overlay.open .modal-card { transform: translateY(0) scale(1); }
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(10, 21, 18, 0.08);
+  color: #0A1512;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+.modal-close:hover { background: rgba(10, 21, 18, 0.16); }
+.modal-card h2 { font-size: 26px; font-weight: 600; margin-top: 10px; }
+.modal-course { font-weight: 700; color: #17714B; margin-top: 14px; font-size: 16px; line-height: 1.4; }
+.modal-details { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.modal-detail-row { display: flex; gap: 12px; font-size: 15px; color: #33413C; }
+.modal-detail-label { font-weight: 700; color: #0A1512; min-width: 52px; flex-shrink: 0; }
+.modal-call { margin-top: 20px; color: #33413C; font-size: 15px; line-height: 1.5; }
+.modal-call a { font-weight: 700; }
+.modal-actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.modal-actions .btn { padding: 13px 24px; font-size: 15px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .navlinks a:not(:last-child) { display: none; }
@@ -282,6 +339,26 @@ input:focus, select:focus {
 </style>
 </head>
 <body>
+
+<!-- ============ ANNOUNCEMENT MODAL ============ -->
+<div id="announcement-modal" class="modal-overlay">
+  <div class="modal-card">
+    <button class="modal-close" id="modal-close" aria-label="Close announcement">&times;</button>
+    <span class="eyebrow-label gold">Training announcement</span>
+    <h2>Applications now open</h2>
+    <div class="modal-course">Design, Installation &amp; Maintenance of Stand Alone Solar Systems</div>
+    <div class="modal-details">
+      <div class="modal-detail-row"><span class="modal-detail-label">Date</span><span>17th &ndash; 28th August</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Time</span><span>9am &ndash; 3pm, weekdays only</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Fee</span><span>GHC 3,600</span></div>
+    </div>
+    <p class="modal-call">Call <a href="tel:+233246697605">024 669 7605</a> for further details.</p>
+    <div class="modal-actions">
+      <a href="#apply" class="btn btn-gold" id="modal-apply-link">Apply now &rarr;</a>
+      <button type="button" class="btn btn-outline" id="modal-dismiss">Maybe later</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ NAV ============ -->
 <header class="site-header">
@@ -559,6 +636,12 @@ input:focus, select:focus {
 <script>
 const NEWS = [
   {
+    tag: 'Enrollment',
+    date: 'Enrollment now open',
+    title: 'Stand Alone Solar Systems training — 17th to 28th August',
+    body: 'Design, installation and maintenance of Stand Alone Solar Systems. Weekdays, 9am–3pm. Fee: GHC 3,600. Call 024 669 7605 for further details.',
+  },
+  {
     tag: 'Admissions',
     date: 'July 2026',
     title: 'New intake now open for both solar tracks',
@@ -624,8 +707,22 @@ function initApplyForm() {
   });
 }
 
+function initAnnouncementModal() {
+  const overlay = document.getElementById('announcement-modal');
+  const closeModal = () => overlay.classList.remove('open');
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-dismiss').addEventListener('click', closeModal);
+  document.getElementById('modal-apply-link').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  setTimeout(() => overlay.classList.add('open'), 500);
+}
+
 renderNews();
 initApplyForm();
+initAnnouncementModal();
 </script>
 </body>
 </html>
